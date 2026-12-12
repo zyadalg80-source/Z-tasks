@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131d"><meta name="description" content="Z Tasks - خطتك اليومية لتطوير نفسك">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>Z Tasks</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div class="brand"><div class="brand-mark">Z</div><div><strong>Z TASKS</strong><small>اصنع تقدمك كل يوم</small></div></div><div class="day-chip" id="today"></div></header>
+<main>
+<section class="hero panel"><div><span class="eyebrow">رحلة 30 يوم</span><h1>كل يوم خطوة.<br><em>كل خطوة بتفرق.</em></h1><p>ركز على اللي تقدر تعمله النهارده، وسيب النتيجة تتراكم.</p><div class="hero-actions"><button class="primary" id="addTaskBtn">＋ مهمة جديدة</button><button class="ghost" id="resetDayBtn">إعادة ضبط اليوم</button></div></div><div class="level-orb"><div class="orb-inner"><span>LEVEL</span><b id="level">1</b><small id="xp">0 XP</small></div></div></section>
+<section class="stats-grid"><article class="stat panel"><span>إنجاز اليوم</span><b id="doneCount">0/0</b><small>مهمة مكتملة</small></article><article class="stat panel"><span>نقاط الخبرة</span><b id="totalXp">0</b><small>إجمالي XP</small></article><article class="stat panel"><span>سلسلة الالتزام</span><b id="streak">0 🔥</b><small>يوم متواصل</small></article></section>
+<section class="section-head"><div><span class="eyebrow">خطتك</span><h2>مهام النهارده</h2></div><span class="muted" id="progressLabel">0% مكتمل</span></section>
+<div class="progress-track"><div id="progressBar"></div></div>
+<section id="tasks" class="task-list"></section>
+<section class="section-head"><div><span class="eyebrow">تطوير متوازن</span><h2>مجالاتك الخمسة</h2></div></section>
+<section class="areas-grid" id="areas"></section>
+<section class="plan panel"><div><span class="eyebrow">التحدي الأساسي</span><h2>30 يوم من الالتزام</h2><p>ابدأ من النهارده. كل مهمة بتنجزها بتقربك من النسخة اللي عايز تبقى عليها.</p></div><div class="plan-number"><b id="planDay">1</b><span>/ 30 يوم</span></div></section>
+<footer>ZIAD TASKS <span>•</span> تقدمك مسؤوليتك</footer>
+</main>
+</div>
+<dialog id="taskDialog"><form method="dialog" id="taskForm"><div class="dialog-head"><h3>إضافة مهمة</h3><button class="icon-btn" value="cancel" aria-label="إغلاق">✕</button></div><label>اسم المهمة<input id="taskTitle" maxlength="70" placeholder="مثال: حل واجب الرياضيات" required></label><label>المجال<select id="taskCategory"><option value="study">الدراسة</option><option value="tech">البرمجة والأمن السيبراني</option><option value="english">الإنجليزية</option><option value="health">الصحة والرياضة</option><option value="reading">القراءة والشخصية</option></select></label><label>النقاط<select id="taskPoints"><option value="10">10 XP — بسيطة</option><option value="20" selected>20 XP — متوسطة</option><option value="30">30 XP — كبيرة</option></select></label><button class="primary full" type="submit">إضافة المهمة</button></form></dialog>
+<script src="app.js"></script>
+</body></html>
