@@ -35,11 +35,27 @@ jobs:
           EOF
           npx cap add android
           npx cap sync android
+      - name: Configure dependency mirrors
+        run: |
+          cat > gradle-init.gradle <<'EOF'
+          allprojects {
+            buildscript {
+              repositories {
+                maven { url 'https://maven.aliyun.com/repository/central' }
+                maven { url 'https://maven.aliyun.com/repository/google' }
+              }
+            }
+            repositories {
+              maven { url 'https://maven.aliyun.com/repository/central' }
+              maven { url 'https://maven.aliyun.com/repository/google' }
+            }
+          }
+          EOF
       - name: Build debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --init-script ../gradle-init.gradle --no-daemon assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
