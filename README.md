@@ -1,18 +1,16 @@
-# Z Tasks
+# Z BUSINESS
 
-تطبيق عربي RTL لإدارة المهام وبناء الالتزام خلال 30 يومًا.
+Mobile-first business management MVP for small businesses.
 
-## المميزات
-- لوحة تقدم ونقاط XP ومستويات.
-- مهام يومية افتراضية وإضافة/حذف مهام.
-- خمسة مجالات للتطوير.
-- حفظ التقدم محليًا على الجهاز.
-- يعمل كتطبيق ويب قابل للتثبيت ويدعم العمل دون اتصال بعد أول تحميل.
+## Included in this first build
+- Dashboard, sales, inventory, customers, expenses, reports, subscription-plan preview and settings.
+- Language selector for Arabic, Egyptian Arabic, English, Spanish, French, German, Hindi, Chinese, Japanese, Portuguese and Russian. Arabic/Egyptian/English have the first UI translation pass; remaining languages currently fall back to English and need full localization QA.
+- Local device storage for prototype data.
+- CSV export for sales.
+- Android APK build through GitHub Actions on the `z-business` branch.
 
-## تشغيل محلي
-افتح `index.html` عبر خادم محلي، أو انشر المستودع على GitHub Pages.
+## Important limitations
+This is an MVP prototype. Data is stored locally on the device only. Authentication, cloud sync, multi-company isolation, live AI API, live payment processing, recurring billing, tax compliance and production-grade accounting are not connected yet. Subscription prices are placeholders and the payment buttons do not charge money.
 
-## إنشاء APK
-ملف GitHub Actions في `.github/workflows/build-apk.yml` ينشئ مشروع Android باستخدام Capacitor ويبني APK تجريبيًا عند تشغيله يدويًا أو عند كل Push. نزّل الملف من Actions > Build Android APK > Artifacts.
-
-> بيانات المهام محفوظة محليًا على الجهاز ولا تتم مزامنتها بين الأجهزة.
+## Build Android APK
+Push to branch `z-business` or manually run the workflow **Build Z BUSINESS Android APK**. Download the `Z-BUSINESS-APK` artifact from the successful GitHub Actions run.
